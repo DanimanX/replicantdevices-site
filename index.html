@@ -289,8 +289,8 @@ footer a{color:#d2d2d7}
 
 <script>
 {
-// Paste your form endpoint here (e.g. https://formspree.io/f/abcdwxyz). Empty = signups not connected yet.
-const FORM_ENDPOINT = "";
+// Waitlist API (self-hosted, see ~/replicant-notify). Empty = signups not connected yet.
+const FORM_ENDPOINT = "https://api.replicantdevices.store/subscribe";
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
