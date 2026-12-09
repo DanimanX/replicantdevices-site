@@ -114,6 +114,13 @@ footer a{color:#d2d2d7}
 .t.stat .big{font-size:clamp(52px,6vw,84px);font-weight:700;letter-spacing:-.045em;line-height:1}
 .t.stat .big small{font-size:.4em;letter-spacing:-.01em;color:var(--gold);margin-left:6px}
 .t.stat p{margin-top:10px;font-size:17px}
+.t.car{background:radial-gradient(ellipse at 50% 40%,#2a2a28,#191917 70%)}
+.t.car>img{object-fit:contain;object-position:50% 30%;transform:scale(1.12) translateY(-4%);animation:drive 7s ease-in-out infinite alternate}
+.t.car.in>img{transform:scale(1.12) translateY(-4%)}
+.t.car .speed{position:absolute;inset:0;background:repeating-linear-gradient(160deg,transparent 0 46px,#ffffff0d 46px 48px);background-size:100% 200%;animation:lines 1.2s linear infinite;mask:linear-gradient(90deg,#000,transparent 45%,transparent 70%,#000)}
+@keyframes drive{from{translate:-2% 0;rotate:-.6deg}to{translate:2% -1.5%;rotate:.6deg}}
+@keyframes lines{to{background-position:0 -200%}}
+@media(prefers-reduced-motion:reduce){.t.car>img,.t.car .speed{animation:none}}
 @media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.t{grid-column:span 1}.t.w4{grid-column:span 2}}
 @media(max-width:600px){.bento{grid-template-columns:minmax(0,1fr)}.t,.t.w4{grid-column:auto;min-height:340px}}
 @media(prefers-reduced-motion:reduce){.t{opacity:1;transform:none;transition:none}.t .sweep{animation:none}}
@@ -190,7 +197,7 @@ footer a{color:#d2d2d7}
       <div class="center"><h2>What it unlocks.</h2><p class="lead">Arcade boards, home computers, synths and recompiled games. Hardware the handheld could never run alone.</p></div>
       <div class="uhead"><h3>Replicant Analog Card</h3><p>Its own FPGA, so it can host much bigger cores</p></div>
       <div class="bento">
-        <article class="t w4"><canvas data-v="vf" aria-hidden="true"></canvas><div class="tx"><h4>Sega Model 2, in your hands.</h4><p>The board that brought texture-mapped 3D to arcades. The card does the heavy geometry so the handheld only has to draw.</p><span class="st">Core in development</span></div></article>
+        <article class="t w4 car"><img src="media/model2_car.jpg" alt="Low-poly 3D race car in a 90s arcade style" loading="lazy"><div class="speed" aria-hidden="true"></div><div class="tx"><h4>Sega Model 2, in your hands.</h4><p>Texture-mapped, flat-shaded, sixty frames a second. The card does the heavy geometry so the handheld only has to draw.</p><span class="st">Core in development</span></div></article>
         <article class="t"><canvas data-v="apple" aria-hidden="true"></canvas><div class="tx"><h4>Classic computers.</h4><p>Apple II-style home computer cores, with 128 MB of RAM for disks, expansions and room to spare.</p><span class="st">Possible with the card</span></div></article>
         <article class="t stat"><div class="big">29,080<small>ALMs</small></div><p>Of extra FPGA logic in the slot. The 56K-ALM chip drops right in.</p><span class="st">Cyclone V</span></article>
         <article class="t"><img src="media/replicant_card_routed_top.jpg" alt="" loading="lazy"><div class="sweep"></div><div class="tx"><h4>Open hardware.</h4><p>Published pinout and KiCad files. Any Cyclone V design that respects the pinout can run on the card.</p><span class="st">GPL-3.0</span></div></article>
