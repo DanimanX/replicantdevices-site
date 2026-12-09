@@ -96,16 +96,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 footer p{margin:0;max-width:70ch}
 footer a{color:#d2d2d7}
 .uses{background:#000}
-.uhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin:64px 0 20px;border-bottom:1px solid var(--line);padding-bottom:14px}
-.uhead h3{font-size:clamp(24px,2.6vw,30px);margin:0}.uhead p{margin:0;color:var(--mute);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
-.use{position:relative;isolation:isolate;background:#0d0d10 var(--img) center/cover no-repeat;border:1px solid var(--line);border-radius:24px;padding:24px;overflow:hidden;opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s,border-color .3s}
-.use::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0d0d1059 0%,#0d0d10b3 45%,#0d0d10f2 72%)}
-.use.in{opacity:1;transform:none}.use:hover{border-color:#ffffff40}
-.use svg{width:100%;height:120px;display:block;margin-bottom:18px}
-.use h4{font-size:20px;margin:0 0 6px;letter-spacing:-.01em}.use p{margin:0;color:#c7c7cc;font-size:15px}
-.use .st{display:inline-block;margin-top:14px;font-size:13px;color:var(--gold)}
-@media(prefers-reduced-motion:reduce){.use{opacity:1;transform:none;transition:none}}
+.uhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin:72px 0 20px}
+.uhead h3{font-size:clamp(26px,3vw,36px);margin:0;letter-spacing:-.02em}.uhead p{margin:0;color:var(--mute);font-size:16px}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.t{grid-column:span 2;min-height:360px;position:relative;border-radius:28px;background:#0a0a0c;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;opacity:0;transform:translateY(32px) scale(.98);transition:opacity .8s,transform .8s}
+.t.in{opacity:1;transform:none}
+.t.w4{grid-column:span 4;min-height:440px}
+.t>canvas,.t>img{position:absolute;inset:0;width:100%;height:100%}
+.t>img{object-fit:cover;object-position:50% 40%;transform:scale(1.15);transition:transform 6s ease-out}.t.in>img{transform:scale(1)}
+.t .sweep{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#e8c04a33 50%,transparent 65%);background-size:250% 100%;animation:sweep 4s linear infinite;mix-blend-mode:screen}
+@keyframes sweep{from{background-position:150% 0}to{background-position:-100% 0}}
+.t .tx{position:relative;z-index:1;margin:-26px;padding:70px 26px 26px;background:linear-gradient(#0000,#0a0a0cd9 45%,#0a0a0c)}
+.t h4{font-size:clamp(21px,2vw,26px);margin:0 0 6px;letter-spacing:-.015em;line-height:1.15}
+.t p{margin:0;color:#c7c7cc;font-size:15px;max-width:46ch}
+.t .st{display:inline-block;margin-top:12px;font-size:13px;color:var(--gold)}
+.t.stat{justify-content:center;align-items:flex-start;background:radial-gradient(circle at 80% 10%,#e8c04a26,transparent 60%),#0a0a0c}
+.t.stat .big{font-size:clamp(52px,6vw,84px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.t.stat .big small{font-size:.4em;letter-spacing:-.01em;color:var(--gold);margin-left:6px}
+.t.stat p{margin-top:10px;font-size:17px}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.t{grid-column:span 1}.t.w4{grid-column:span 2}}
+@media(max-width:600px){.bento{grid-template-columns:minmax(0,1fr)}.t,.t.w4{grid-column:auto;min-height:340px}}
+@media(prefers-reduced-motion:reduce){.t{opacity:1;transform:none;transition:none}.t .sweep{animation:none}}
 @media(prefers-reduced-motion:reduce){.cue i,.flow .bus i{animation:none}}
 </style>
 </head>
@@ -176,11 +187,23 @@ footer a{color:#d2d2d7}
 
   <section class="band uses" id="uses">
     <div class="wrap">
-      <div class="center"><h2>What it unlocks.</h2><p class="lead">Arcade boards, home computers, synths and recompiled games. Hardware the handheld could never run by itself.</p></div>
-      <div class="uhead"><h3>Replicant Analog Card</h3><p>Its own FPGA, so it can host bigger cores</p></div>
-      <div class="grid"><article class="use" style="--img:url(media/u_model2.jpg)"><svg viewBox="0 0 240 120" aria-hidden="true"><g stroke="#f5f5f7" fill="none" stroke-width="1.2" opacity=".55"><path d="M20 100 L120 70 L220 100"/><path d="M60 88 L120 70 L180 88"/><path d="M95 78 L120 70 L145 78"/></g><g stroke="#e8c04a" fill="none" stroke-width="1.5"><path d="M100 40 L120 18 L142 42 L120 60 Z"/><path d="M120 18 L120 60 M100 40 L142 42"/><path d="M150 46 L170 30 L186 50 L166 64 Z"/></g></svg><h4>Sega Model 2 arcade</h4><p>The board that brought texture-mapped 3D to arcades. The card runs the heavy compute so the handheld only has to draw.</p><span class="st">Core in development</span></article><article class="use" style="--img:url(media/u_fight.jpg)"><svg viewBox="0 0 240 120" aria-hidden="true"><g stroke="#f5f5f7" fill="none" stroke-width="1.2" opacity=".55"><rect x="20" y="14" width="80" height="8" rx="2"/><rect x="140" y="14" width="80" height="8" rx="2"/></g><g fill="#e8c04a"><rect x="20" y="14" width="62" height="8" rx="2"/><rect x="168" y="14" width="52" height="8" rx="2"/></g><g stroke="#e8c04a" fill="none" stroke-width="1.5"><circle cx="85" cy="48" r="8"/><path d="M85 56 V84 L72 108 M85 84 L96 108 M85 64 L112 60"/><circle cx="155" cy="48" r="8"/><path d="M155 56 V84 L144 108 M155 84 L168 108 M155 64 L136 74"/></g></svg><h4>90s 3D arcade fighters</h4><p>Polygon fighters at full speed. Exactly the kind of hardware that never fit in a handheld until now.</p><span class="st">Target</span></article><article class="use" style="--img:url(media/u_computer.jpg)"><svg viewBox="0 0 240 120" aria-hidden="true"><g stroke="#f5f5f7" fill="none" stroke-width="1.2" opacity=".55"><rect x="70" y="10" width="100" height="70" rx="6"/><path d="M60 92 H180 L190 110 H50 Z"/></g><rect x="80" y="20" width="80" height="50" fill="#e8c04a1a"/><g fill="#e8c04a" font-family="monospace" font-size="10"><text x="86" y="36">]RUN</text><text x="86" y="50">HELLO WORLD</text><rect x="86" y="56" width="6" height="9"/></g></svg><h4>Classic computers</h4><p>Apple II-style home computers and other cores, with 128 MB of RAM for disks, expansions and room to spare.</p><span class="st">Possible with the card</span></article><article class="use" style="--img:url(media/u_open.jpg)"><svg viewBox="0 0 240 120" aria-hidden="true"><rect x="80" y="20" width="80" height="80" rx="4" stroke="#e8c04a" fill="none" stroke-width="1.5"/><g stroke="#f5f5f7" fill="none" stroke-width="1.2" opacity=".55"><path d="M80 35 H50 M80 50 H40 M80 65 H50 M80 80 H40 M160 35 H190 M160 50 H200 M160 65 H190 M160 80 H200"/><circle cx="46" cy="35" r="3"/><circle cx="36" cy="50" r="3"/><circle cx="194" cy="35" r="3"/><circle cx="204" cy="50" r="3"/></g><g fill="#e8c04a" opacity=".5"><rect x="92" y="32" width="6" height="6"/><rect x="92" y="44" width="6" height="6"/><rect x="92" y="56" width="6" height="6"/><rect x="92" y="68" width="6" height="6"/><rect x="92" y="80" width="6" height="6"/><rect x="104" y="32" width="6" height="6"/><rect x="104" y="44" width="6" height="6"/><rect x="104" y="56" width="6" height="6"/><rect x="104" y="68" width="6" height="6"/><rect x="104" y="80" width="6" height="6"/><rect x="116" y="32" width="6" height="6"/><rect x="116" y="44" width="6" height="6"/><rect x="116" y="56" width="6" height="6"/><rect x="116" y="68" width="6" height="6"/><rect x="116" y="80" width="6" height="6"/><rect x="128" y="32" width="6" height="6"/><rect x="128" y="44" width="6" height="6"/><rect x="128" y="56" width="6" height="6"/><rect x="128" y="68" width="6" height="6"/><rect x="128" y="80" width="6" height="6"/><rect x="140" y="32" width="6" height="6"/><rect x="140" y="44" width="6" height="6"/><rect x="140" y="56" width="6" height="6"/><rect x="140" y="68" width="6" height="6"/><rect x="140" y="80" width="6" height="6"/></g></svg><h4>Your own hardware</h4><p>Open hardware and a published pinout. Any Cyclone V design that respects it can run on the card.</p><span class="st">Open source</span></article></div>
+      <div class="center"><h2>What it unlocks.</h2><p class="lead">Arcade boards, home computers, synths and recompiled games. Hardware the handheld could never run alone.</p></div>
+      <div class="uhead"><h3>Replicant Analog Card</h3><p>Its own FPGA, so it can host much bigger cores</p></div>
+      <div class="bento">
+        <article class="t w4"><canvas data-v="vf" aria-hidden="true"></canvas><div class="tx"><h4>Sega Model 2, in your hands.</h4><p>The board that brought texture-mapped 3D to arcades. The card does the heavy geometry so the handheld only has to draw.</p><span class="st">Core in development</span></div></article>
+        <article class="t"><canvas data-v="apple" aria-hidden="true"></canvas><div class="tx"><h4>Classic computers.</h4><p>Apple II-style home computer cores, with 128 MB of RAM for disks, expansions and room to spare.</p><span class="st">Possible with the card</span></div></article>
+        <article class="t stat"><div class="big">29,080<small>ALMs</small></div><p>Of extra FPGA logic in the slot. The 56K-ALM chip drops right in.</p><span class="st">Cyclone V</span></article>
+        <article class="t"><img src="media/replicant_card_routed_top.jpg" alt="" loading="lazy"><div class="sweep"></div><div class="tx"><h4>Open hardware.</h4><p>Published pinout and KiCad files. Any Cyclone V design that respects the pinout can run on the card.</p><span class="st">GPL-3.0</span></div></article>
+        <article class="t"><canvas data-v="ki" aria-hidden="true"></canvas><div class="tx"><h4>90s arcade fighters.</h4><p>Polygon fighters at full speed, the kind of hardware that never fit in a handheld.</p><span class="st">Target</span></div></article>
+      </div>
       <div class="uhead"><h3>Replicant Recompiled Card</h3><p>An ARM computer with MIDI built in</p></div>
-      <div class="grid"><article class="use" style="--img:url(media/u_synth.jpg)"><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M10 40 Q30 10 50 40 T90 40 T130 40 T170 40 T210 40 T230 40" stroke="#e8c04a" fill="none" stroke-width="1.5"/><g stroke="#f5f5f7" fill="none" stroke-width="1.2" opacity=".55"><rect x="20" y="62" width="20" height="50"/><rect x="40" y="62" width="20" height="50"/><rect x="60" y="62" width="20" height="50"/><rect x="80" y="62" width="20" height="50"/><rect x="100" y="62" width="20" height="50"/><rect x="120" y="62" width="20" height="50"/><rect x="140" y="62" width="20" height="50"/><rect x="160" y="62" width="20" height="50"/><rect x="180" y="62" width="20" height="50"/><rect x="200" y="62" width="20" height="50"/></g><g fill="#f5f5f7" opacity=".7"><rect x="34" y="62" width="11" height="30"/><rect x="54" y="62" width="11" height="30"/><rect x="94" y="62" width="11" height="30"/><rect x="114" y="62" width="11" height="30"/><rect x="134" y="62" width="11" height="30"/><rect x="174" y="62" width="11" height="30"/><rect x="194" y="62" width="11" height="30"/></g></svg><h4>A synthesizer in your pocket</h4><p>Real MIDI IN and OUT jacks. Play the handheld from a keyboard, or use it to sequence your hardware synths.</p><span class="st">Built into the hardware</span></article><article class="use" style="--img:url(media/u_ports.jpg)"><svg viewBox="0 0 240 120" aria-hidden="true"><g stroke="#f5f5f7" fill="none" stroke-width="1.2" opacity=".55"><path d="M120 60 L40 110 M120 60 L200 110 M120 60 L20 60 M120 60 L220 60 M120 60 L40 10 M120 60 L200 10"/></g><g stroke="#e8c04a" fill="none" stroke-width="1.5"><rect x="96" y="40" width="48" height="40" rx="4"/><path d="M110 52 L130 60 L110 68 Z" fill="#e8c04a"/></g></svg><h4>Recompiled games</h4><p>Classic games rebuilt as native ARM64, running on a real GPU instead of being emulated. Built for Dreamcast-era 3D.</p><span class="st">Launcher working</span></article><article class="use" style="--img:url(media/u_pc.jpg)"><svg viewBox="0 0 240 120" aria-hidden="true"><g stroke="#f5f5f7" fill="none" stroke-width="1.2" opacity=".55"><rect x="40" y="12" width="110" height="78" rx="4"/><rect x="164" y="20" width="40" height="88" rx="3"/><path d="M172 34 H196 M172 44 H196"/><path d="M30 100 H160"/></g><g fill="#e8c04a" font-family="monospace" font-size="10"><text x="50" y="32">C:\&gt; dir</text><text x="50" y="46">GAMES   &lt;DIR&gt;</text><text x="50" y="60">TRACKER &lt;DIR&gt;</text><text x="50" y="76">C:\&gt;_</text></g></svg><h4>Classic PCs</h4><p>DOS-era PC software and trackers, running as ports on four ARM cores with 2 GB of RAM.</p><span class="st">Possible with ports</span></article><article class="use" style="--img:url(media/u_linux.jpg)"><svg viewBox="0 0 240 120" aria-hidden="true"><g stroke="#f5f5f7" fill="none" stroke-width="1.2" opacity=".55"><rect x="30" y="14" width="180" height="92" rx="8"/><path d="M30 30 H210"/></g><g fill="#e8c04a" font-family="monospace" font-size="10"><text x="42" y="48">$ ls /ports</text><text x="42" y="62" opacity=".7">HelloRecomp.sh  synth.sh</text><text x="42" y="76" opacity=".7">tracker.sh  pcdos.sh</text><text x="42" y="92">$ ./synth.sh</text></g></svg><h4>Linux in a cartridge</h4><p>Mainline Linux, SDL2 and Mesa. Drop a script into the ports folder and it shows up in the menu.</p><span class="st">System image ready</span></article></div>
+      <div class="bento">
+        <article class="t w4"><canvas data-v="synth" aria-hidden="true"></canvas><div class="tx"><h4>A synthesizer in your pocket.</h4><p>Real MIDI IN and OUT jacks. Play the handheld from a keyboard, or use it to sequence your hardware synths.</p><span class="st">Built into the hardware</span></div></article>
+        <article class="t"><canvas data-v="dos" aria-hidden="true"></canvas><div class="tx"><h4>Classic PCs.</h4><p>DOS-era software and trackers, running as ports on four ARM cores.</p><span class="st">Possible with ports</span></div></article>
+        <article class="t"><canvas data-v="dc" aria-hidden="true"></canvas><div class="tx"><h4>Recompiled, not emulated.</h4><p>Classic games rebuilt as native ARM64 and running on a real GPU. Built for Dreamcast-era 3D.</p><span class="st">Launcher working</span></div></article>
+        <article class="t"><canvas data-v="linux" aria-hidden="true"></canvas><div class="tx"><h4>Linux in a cartridge.</h4><p>Mainline kernel, SDL2 and Mesa. Drop a script into the ports folder and it shows up in the menu.</p><span class="st">System image ready</span></div></article>
+        <article class="t stat"><div class="big">2<small>GB</small></div><p>LPDDR4X next to four Cortex-A55 cores and a Mali-G52 GPU.</p><span class="st">RK3566</span></article>
+      </div>
       <p class="fine center" style="margin-top:28px">Planned and in-development uses. Not everything will be ready at launch.</p>
     </div>
   </section>
@@ -328,7 +351,8 @@ function update() {
 }
 
 // ---------- background FX: live polygon renderer ----------
-const ctx = fx.getContext('2d');
+const mainCtx = fx.getContext('2d');
+let ctx = mainCtx;
 let cw = 0, ch = 0, dpr = 1;
 function size() { dpr = Math.min(devicePixelRatio || 1, 1.5); cw = innerWidth; ch = innerHeight; fx.width = cw * dpr; fx.height = ch * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
 size(); addEventListener('resize', () => { size(); update(); });
@@ -420,8 +444,72 @@ function drawDC(t, a) {
 }
 
 let t0 = performance.now();
+// ---------- live tiles ----------
+const tiles = [...document.querySelectorAll('canvas[data-v]')].map(c => ({ c, x: c.getContext('2d'), v: c.dataset.v, on: false, w: 0, h: 0 }));
+const tio = new IntersectionObserver(es => es.forEach(e => { const t = tiles.find(k => k.c === e.target); if (t) t.on = e.isIntersecting; }), { rootMargin: '100px' });
+tiles.forEach(t => tio.observe(t.c));
+function crt(lines, col, t, speed) {
+  const fs = Math.max(12, Math.min(16, cw / 26)), lh = fs * 1.35, maxL = Math.floor((ch - 90) / lh);
+  const full = lines.join('\n'), n = Math.floor(t / speed) % (full.length + 60);
+  let shown = full.slice(0, Math.min(n, full.length)).split('\n');
+  if (shown.length > maxL) shown = shown.slice(-maxL);
+  ctx.fillStyle = '#050805'; ctx.fillRect(0, 0, cw, ch);
+  ctx.font = `600 ${fs}px ui-monospace,Menlo,Consolas,monospace`; ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 10;
+  shown.forEach((l, i) => ctx.fillText(l, 24, 34 + i * lh));
+  if ((t / 400 | 0) % 2) { const last = shown[shown.length - 1] || ''; ctx.fillRect(24 + ctx.measureText(last).width + 2, 34 + (shown.length - 1) * lh - fs * .8, fs * .6, fs); }
+  ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(0,0,0,.28)';
+  for (let y = 0; y < ch; y += 3) ctx.fillRect(0, y, cw, 1);
+  const g = ctx.createRadialGradient(cw / 2, ch / 2, ch * .2, cw / 2, ch / 2, Math.max(cw, ch) * .75);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.85)'); ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
+}
+const APPLE = [']LIST', '10 HOME', '20 PRINT "REPLICANT ANALOG CARD"', '30 PRINT "FPGA ONLINE: 29080 ALMS"', '40 GOTO 20', ']RUN', 'REPLICANT ANALOG CARD', 'FPGA ONLINE: 29080 ALMS', 'REPLICANT ANALOG CARD', 'FPGA ONLINE: 29080 ALMS'];
+const DOS = ['C:\\>dir /w', '[GAMES]  [TRACKER]  [MIDI]', 'AUTOEXEC.BAT  CONFIG.SYS', '        3 file(s)  2,048 MB free', '', 'C:\\>cd TRACKER', 'C:\\TRACKER>play song.mod', 'Playing: 4 channels, 44100 Hz', 'C:\\TRACKER>'];
+const BOOT = ['[    0.000000] Booting Linux on physical CPU 0x0', '[    0.000000] Machine model: RR Card RK3566', '[    0.081233] smp: Brought up 1 node, 4 CPUs', '[    0.412870] rk817: PMIC detected, charger ok', '[    0.913402] mmc0: new high speed SDHC card', '[    1.204551] panfrost: mali-g52 id 0x7402', '[    1.388190] snd: I2S3 audio bridge ready', '[    1.501337] uinput: RR Controller registered', '[    1.622004] midi: UART8 in/out online', '[    1.840115] rr-launcher: 640x480 KMSDRM', '[    1.840201] rr-launcher: 4 ports found', '> HelloRecomp.sh', '> synth.sh', '> tracker.sh'];
+const NOTES = [0, 4, 7, 11, 12, 11, 7, 4, 2, 5, 9, 12, 14, 12, 9, 5];
+function synth(t) {
+  ctx.fillStyle = '#07070a'; ctx.fillRect(0, 0, cw, ch);
+  const step = Math.floor(t / 190) % NOTES.length, note = NOTES[step], env = Math.exp(-((t % 190) / 120));
+  const kh = ch * .34, top = ch - kh - 92, mid = top * .48 + 20;
+  ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 1;
+  for (let x = 0; x < cw; x += 40) { ctx.beginPath(); ctx.moveTo(x, 20); ctx.lineTo(x, top - 10); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(0, mid); ctx.lineTo(cw, mid); ctx.stroke();
+  const fr = 2 ** (note / 12) * 3, amp = (top * .32) * (.35 + env * .65);
+  ctx.lineWidth = 2; ctx.strokeStyle = '#e8c04a'; ctx.shadowColor = '#e8c04a'; ctx.shadowBlur = 12; ctx.beginPath();
+  for (let x = 0; x <= cw; x += 3) { const ph = x / cw * Math.PI * 2 * fr + t * .004, y = mid - amp * (Math.sin(ph) * .7 + Math.sin(ph * 2.01) * .2 + Math.sign(Math.sin(ph * .5)) * .1); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+  ctx.stroke(); ctx.shadowBlur = 0;
+  const nW = 15, kw = cw / nW, map = [0, 2, 4, 5, 7, 9, 11], wk = n => Math.floor(n / 12) * 7 + map.indexOf(n % 12);
+  for (let i = 0; i < nW; i++) {
+    const on = map.includes(note % 12) && wk(note) === i;
+    ctx.fillStyle = on ? `rgba(232,192,74,${.55 + env * .45})` : '#e9e9ee'; ctx.fillRect(i * kw + 1, top, kw - 2, kh);
+  }
+  [1, 2, 4, 5, 6].forEach(b => { for (let o = 0; o < 3; o++) { const i = o * 7 + b; if (i >= nW) continue; const semi = o * 12 + [0, 1, 3, 0, 6, 8, 10][b]; ctx.fillStyle = note === semi ? '#e8c04a' : '#111'; ctx.fillRect(i * kw - kw * .3, top, kw * .6, kh * .6); } });
+  ctx.font = '600 13px "Inter Tight",sans-serif'; ctx.fillStyle = '#8e8e93';
+  ctx.fillText('MIDI IN', 16, top - 18); const lbl = 'MIDI OUT'; ctx.fillText(lbl, cw - 16 - ctx.measureText(lbl).width, top - 18);
+  for (let k = 0; k < 6; k++) { const px = ((t * .25 + k * cw / 6) % cw); ctx.fillStyle = `rgba(232,192,74,${.25 + .5 * (k === step % 6)})`; ctx.fillRect(px, top - 32, 6, 6); }
+}
+const VIEWS = {
+  vf: t => { const g = ctx.createLinearGradient(0, 0, 0, ch); g.addColorStop(0, '#0b1a3a'); g.addColorStop(.6, '#05070f'); g.addColorStop(1, '#000'); ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch); drawVF(t, 1); },
+  ki: t => { ctx.fillStyle = '#080303'; ctx.fillRect(0, 0, cw, ch); drawKI(t, 1); },
+  dc: t => { ctx.fillStyle = '#04050a'; ctx.fillRect(0, 0, cw, ch); drawDC(t, 1); },
+  apple: t => crt(APPLE, '#5cff7a', t, 55),
+  dos: t => crt(DOS, '#ffb000', t, 60),
+  linux: t => crt(BOOT, '#d8dde8', t, 18),
+  synth
+};
+function drawTiles(t) {
+  const sv = [cw, ch];
+  for (const k of tiles) {
+    if (!k.on) continue;
+    const w = k.c.clientWidth, h = k.c.clientHeight;
+    if (w !== k.w || h !== k.h) { k.w = w; k.h = h; k.c.width = w * dpr; k.c.height = h * dpr; k.x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    ctx = k.x; cw = w; ch = h; VIEWS[k.v](t);
+  }
+  ctx = mainCtx; [cw, ch] = sv;
+}
+
 function frame(now) {
-  const t = reduce ? 0 : now - t0;
+  const t = reduce ? 4000 : now - t0;
+  drawTiles(t);
   ctx.clearRect(0, 0, cw, ch);
   if (W[0] > .01) drawKI(t, W[0]);
   if (W[1] > .01) drawVF(t, W[1]);
@@ -433,7 +521,7 @@ update(); requestAnimationFrame(frame);
 
 // reveal tiles
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
-document.querySelectorAll('.use').forEach((u, i) => { u.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(u); });
+document.querySelectorAll('.t').forEach((u, i) => { u.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(u); });
 
 // ---------- signup ----------
 const form = document.getElementById('f'), email = document.getElementById('email'), msg = document.getElementById('msg'), go = document.getElementById('go');
